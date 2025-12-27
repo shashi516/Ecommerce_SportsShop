@@ -1,0 +1,138 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="AdminMaster.master.cs" Inherits="LaliSports.AdminMaster.AdminMaster" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>Admin | Lali Sports</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/wowjs@1.1.3/dist/wow.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="../DataTables/datatables.min.css" rel="stylesheet" />
+    <script src="../DataTables/datatables.min.js"></script>
+    <link href="css/admindash.css" rel="stylesheet" />
+    <link href="css/admindefault.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&display=swap');
+    </style>
+    <link rel="shortcut icon" href="../images/logo.png" type="image/png" />
+
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="main-layout">
+            <nav class="sidebar" id="sidebar">
+                <header>
+                    <div class=" header-text">
+                        <img src="../images/logo.png" width="80" />
+                    </div>
+                </header>
+
+                <ul class="menu-bar">
+                    <li>
+                        <a href="/admin/dashboard">
+                            <span class="icon fa fa-home"></span>
+                            <span class="text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <span class="icon fa fa-box"></span>
+                            <span class="text">Manage Product</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="/admin/addproduct">Add Product</a></li>
+                            <li><a href="/admin/allproduct">All Products</a></li>
+                            <li><a href="/admin/manageCollection">Manage Collections</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <span class="icon fa fa-shopping-cart"></span>
+                            <span class="text">Order Details</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="/admin/OrderList">All Orders</a></li>
+                            <li><a href="#">Pending Orders</a></li>
+                            <li><a href="#">Shipped Orders</a></li>
+                            <li><a href="#">Delivered Orders</a></li>
+                            <li><a href="#">Cancel/Return Orders</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <span class="icon fa fa-users"></span>
+                            <span class="text">Customers</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="/admin/costumers">All Customers</a></li>
+                            <li><a href="#">Edit Customer</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <span class="icon fa fa-comments"></span>
+                            <span class="text">Reviews</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="/admin/addproduct">Product Reviews</a></li>
+                            <li><a href="#">Comment</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <span class="icon fa fa-cog"></span>
+                            <span class="text">Settings</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="#">Profile</a></li>
+                            <li><a href="#">Security</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="content" id="content">
+                <div class="row ">
+                    <div class="d-flex align-items-center justify-content-between"
+                        style="min-width: 100%; height: 70px; background: conic-gradient(at bottom right, #351f39, #726a95, #719fb0); color: white; padding: 0 20px;">
+                        <div class="d-flex align-items-center" style="gap: 1rem;">
+                            <i class="bi bi-chevron-left toggle" id="toggleBtn"></i>
+                            <h1>
+                                <asp:Label ID="lbltitle" runat="server"></asp:Label>
+                            </h1>
+                            <%--<h1 style="margin: 0; font-size: 1.5rem;">Add Product</h1>--%>
+                        </div>
+                        <div>
+                            <a href="#">
+                                <i class="fa fa-bell" style="font-size: 1.5rem; cursor: pointer; color: white"></i>
+                            </a>
+                            <a href="/admin/profile">
+                                <i class="fa fa-user" style="font-size: 1.5rem; margin-left: 10px; cursor: pointer; color: white"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </div>
+    </form>
+    <script src="/AdminMaster/js/admin.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#example').DataTable();
+        });
+    </script>
+</body>
+</html>

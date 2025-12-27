@@ -1,0 +1,225 @@
+﻿:root {
+    --body-color: #E4E9F7;
+    --sidebar-bg: #f9f9f8;
+    --primary-color: conic-gradient(at bottom right, #351f39, #726a95, #719fb0);
+    --text-color: #333;
+    --tran-03: all 0.3s ease;
+    --tran-04: all 0.4s ease;
+}
+
+body {
+    font-family: "Alan Sans", sans-serif;
+    background: var(--body-color);
+    margin: 0;
+    min-height: 50vh;
+}
+
+.main-layout {
+    display: flex;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 250px;
+    background: conic-gradient(at bottom right, #351f39, #726a95, #719fb0);
+    padding: 10px;
+    transition: var(--tran-04);
+    overflow-y: auto;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+}
+    .sidebar .text {
+        font-size: 16px;
+        font-weight: 500;
+        color: ghostwhite;
+        transition: var(--tran-04);
+        white-space: nowrap;
+
+    }
+        .sidebar.close .text {
+        opacity: 0;
+    }
+   /* .sidebar.close .submenu li a {
+        opacity: 0;
+    }*/
+    .sidebar.close {
+        width: 88px;
+        padding: 5px;
+    }
+
+    .sidebar header {
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+        margin: 15px 0;
+    }
+
+    .sidebar .menu-bar {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .sidebar li {
+        margin: 5px 0;
+    }
+
+        .sidebar li a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: var(--tran-03);
+            border: 1px solid lightgray;
+        }
+
+            .sidebar li a:hover {
+                background: var(--primary-color);
+            }
+
+        .sidebar li .icon {
+            min-width: 40px;
+            text-align: center;
+            font-size: 18px;
+            color:ghostwhite
+        }
+
+/* Submenu */
+.submenu {
+    display: none;
+    flex-direction: column;
+    margin-left: 20px;
+    padding-left: 10px;
+    transition: var(--tran-03);
+    list-style-type:none;
+}
+
+    .submenu li a {
+        padding: 10px 15px;
+        font-size: 15px;
+        color: whitesmoke;
+        margin-left: -29px;
+    }
+
+        .submenu li a:hover {
+            background: var(--primary-color);
+            color: black;
+        }
+
+/* Dropdown open */
+.dropdown.open > .submenu {
+    display: flex;
+    animation: dropdown .7s ease;
+}
+
+@keyframes dropdown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Main Content */
+.content {
+    margin-left: 260px;
+    transition: var(--tran-04);
+    padding: 20px;
+    width:100%;
+}
+.dropdown-toggle::after{
+    display:none;
+}
+.dropdown-toggle{
+    transition:1s all ease-in-out;
+}
+.content.slide {
+    margin-left: 88px;
+}
+
+/* Toggle Button */
+.toggle {
+    background: var(--primary-color);
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    cursor: pointer;
+    font-size: 20px;
+    color: white;
+    transition: var(--tran-03);
+    transform: translateY(-50%);
+    transform-origin: center center;
+    margin-top: 44px;
+}
+.content.slide .toggle {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+
+@media (max-width: 768px) {
+    .sidebar {
+        left: -250px;
+    }
+
+        .sidebar.active {
+            left: 0;
+            z-index: 1000;
+        }
+    .content {
+        margin-left: 0;
+    }
+    .sidebar.close {
+        margin-left:250px;
+       width:230px;
+    }
+    .content.slide {
+        margin-left: 250px;
+    }
+        .content.slide .toggle {
+            transform: translateY(-50%) rotate(180deg);
+        }
+    .sidebar.close .text {
+        opacity: 1;
+    }
+    
+}
+/* Sidebar custom scrollbar for Webkit browsers */
+.sidebar::-webkit-scrollbar {
+    width: 8px; /* Scrollbar width */
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Track background */
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: #888; /* Thumb color */
+    border-radius: 10px;
+    border: 2px solid #f1f1f1; /* Optional spacing */
+}
+
+    .sidebar::-webkit-scrollbar-thumb:hover {
+        background-color: #555; /* Hover color */
+    }
+
+/* Firefox scrollbar */
+.sidebar {
+    scrollbar-width: thin; /* "auto" or "thin" */
+    scrollbar-color: #888 #f1f1f1; /* thumb color / track color */
+}
+.row-body {
+    background: whitesmoke;
+    margin-top: 19px;
+    border-top: 4px solid lightslategrey;
+    padding-top: 2%;
+    padding-bottom:2%
+}

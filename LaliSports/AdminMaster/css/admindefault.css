@@ -1,0 +1,51 @@
+﻿
+.card{
+    /*min-height:20vh;*/
+    width:100%;
+    padding:5px;
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    z-index:0;
+    cursor:pointer;
+    transition:.3s all;
+}
+.card:hover{
+    box-shadow:0px 1px 1px 1px gray;
+}
+.childcard {
+    height: 80px;
+    width: 80px;
+    /*border: 1px solid black;*/
+    z-index: 1;
+    margin-top: -28px;
+    text-align: center;
+    margin-left: 10px;
+    border-radius:4px;
+}
+/* Targeting the column wrappers */
+.row > div:nth-of-type(1) .childcard {
+    background-color: #fc9107; /* Blue */
+}
+
+.row > div:nth-of-type(2) .childcard {
+    background-color: #59b15d;
+}
+
+.row > div:nth-of-type(3) .childcard {
+    background-color: #e8413d;
+}
+
+.row > div:nth-of-type(4) .childcard {
+    background-color: #15bace;
+}
+
+.card .childcard .icon {
+    font-size: 40px;
+    margin-top: 17px ;
+    color:white;
+}
+.childcard1{
+    text-align:end;
+    
+}
